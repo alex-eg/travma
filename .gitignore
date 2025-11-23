@@ -1,4 +1,5 @@
 # Compilation artifacts
 *.o
+libchicken.a
 travma
 libSDL3*

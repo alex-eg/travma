@@ -1,6 +1,8 @@
 (include SDL3/SDL.h)
 (include SDL3/SDL_main.h)
 
+(include chicken/chicken.h)
+
 ;;; Alsmost cheating
 (define NK_INCLUDE_FIXED_TYPES)
 (define NK_INCLUDE_STANDARD_IO)
@@ -130,6 +132,12 @@
   (return true))
 
 (pub fn main ((argc int) (argv [const * char])) int
+
+  (var chicken-status C-word)
+  (CHICKEN-run CHICKEN-default-toplevel)
+  (CHICKEN-eval-string "(print \"Hello from Chicken!\")" &chicken-status)
+  (CHICKEN-eval-string "(print (+ 3 4))" &chicken-status)
+
   (SDL-Log "Starting %s v%s" PROGNAME VERSION)
 
   (if (== (test-tiled-thing "assets/maps/map1.json") -1)
