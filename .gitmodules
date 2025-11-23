@@ -4,3 +4,6 @@
 [submodule "modules/SDL"]
 	path = modules/SDL
 	url = git@github.com:libsdl-org/SDL.git
+[submodule "modules/chicken"]
+	path = modules/chicken
+	url = git://code.call-cc.org/chicken-core

@@ -19,8 +19,12 @@ all: travma
 %.o: %.sex
 	$(SEX_C) $< -c -o $@ -- -I./modules/SDL/include -I./modules
 
-travma: $(OBJ) libSDL3.$(LIBEXT)
+travma: $(OBJ) libSDL3.$(LIBEXT) libchicken.a
 	$(CC) $^ -o $@ -L./ -lm -lSDL3 -I./modules/SDL/include -I./modules -Wl,-rpath,$(RPATH)
+
+libchicken.a:
+	make -C ./modules/chicken
+	$(CPLIB) ./modules/chicken/$@ ./
 
 libSDL3.$(LIBEXT):
 	mkdir -p ./modules/SDL/_build
