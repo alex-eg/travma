@@ -30,7 +30,7 @@ libSDL3.$(LIBEXT):
 	mkdir -p ./modules/SDL/_build
 	cmake -B ./modules/SDL/_build ./modules/SDL/
 	cmake --build ./modules/SDL/_build -j$(shell nproc)
-	$(CPLIB) ./modules/SDL/_build/libSDL3\.$(LIBEXT)* ./
+	$(CPLIB) ./modules/SDL/_build/libSDL3*$(LIBEXT)* ./
 
 clean:
-	rm -f travma $(OBJ) libSDL3.$(LIBEXT)*
+	rm -f travma $(OBJ) libSDL3*$(LIBEXT)*
