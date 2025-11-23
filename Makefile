@@ -23,7 +23,7 @@ travma: $(OBJ) libSDL3.$(LIBEXT) libchicken.a
 	$(CC) $^ -o $@ -L./ -lm -lSDL3 -I./modules/SDL/include -I./modules -Wl,-rpath,$(RPATH)
 
 libchicken.a:
-	make -C ./modules/chicken
+	make -C ./modules/chicken $@
 	$(CPLIB) ./modules/chicken/$@ ./
 
 libSDL3.$(LIBEXT):
